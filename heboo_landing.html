@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heboo — Children's Health Diary</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g-light:#daf3a9;
+  --g-mid:#90cc64;
+  --g-dark:#0d3a2c;
+  --blue:#99bae1;
+  --pink:#f29e88;
+  --pink-light:#ffe8d9;
+}
+body{font-family:'Nunito',sans-serif;background:#fff;color:var(--g-dark);overflow-x:hidden}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;border-bottom:1px solid rgba(13,58,44,0.08);}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-box{width:38px;height:38px;background:var(--g-dark);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.logo-name{font-size:1.45rem;font-weight:800;color:var(--g-mid);letter-spacing:-0.5px}
+.lang-switch{display:flex;background:var(--g-light);border-radius:50px;padding:3px;gap:2px}
+.lang-btn{border:none;background:transparent;font-family:'Nunito',sans-serif;font-size:0.8rem;font-weight:700;padding:0.3rem 0.9rem;border-radius:50px;cursor:pointer;color:var(--g-dark);opacity:0.5;transition:all .2s}
+.lang-btn.active{background:var(--g-dark);color:var(--g-light);opacity:1}
+.nav-dl{background:var(--g-dark);color:var(--g-light);padding:0.45rem 1.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;border:none;cursor:pointer}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:86vh;align-items:center;padding:3rem 2.5rem;gap:3rem;max-width:1200px;margin:0 auto}
+.badge{display:inline-block;background:var(--g-light);color:#3a7a10;font-size:0.75rem;font-weight:700;padding:0.3rem 1rem;border-radius:50px;margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(2rem,3.8vw,3rem);font-weight:800;line-height:1.15;margin-bottom:1rem;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--g-mid)}
+.sub{font-size:1.05rem;line-height:1.75;color:rgba(13,58,44,0.6);margin-bottom:2rem;max-width:440px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-store{display:flex;align-items:center;gap:9px;background:var(--g-dark);color:var(--g-light);padding:0.7rem 1.3rem;border-radius:14px;text-decoration:none}
+.btn-store svg{width:19px;height:19px;fill:var(--g-light);flex-shrink:0}
+.btn-sub{font-size:0.62rem;opacity:0.7;line-height:1;display:block}
+.btn-name{font-size:0.88rem;font-weight:700;line-height:1.3;display:block}
+.btn-store.light{background:transparent;border:2px solid var(--g-mid);color:var(--g-dark)}
+.btn-store.light svg{fill:var(--g-dark)}
+
+/* PHONE */
+.phone-wrap{display:flex;justify-content:center;align-items:center;position:relative}
+.blob{position:absolute;border-radius:50%}
+.b1{width:190px;height:190px;background:var(--g-light);top:-20px;right:-30px;opacity:.55;z-index:1}
+.b2{width:140px;height:140px;background:var(--blue);bottom:10px;left:-45px;opacity:.45;z-index:1}
+.b3{width:95px;height:95px;background:var(--pink);top:210px;right:-55px;opacity:.4;z-index:1}
+.phone{width:270px;height:545px;background:var(--g-dark);border-radius:40px;padding:11px;box-shadow:0 28px 70px rgba(13,58,44,.28);position:relative;z-index:2}
+.screen{width:100%;height:100%;background:var(--g-light);border-radius:31px;display:flex;flex-direction:column;padding:1.2rem .9rem .9rem;overflow:hidden}
+.s-time{font-size:.6rem;font-weight:800;text-align:center;opacity:.4;letter-spacing:1px;margin-bottom:.6rem}
+.s-name{font-size:1rem;font-weight:800;margin-bottom:.8rem}
+.s-card{background:#fff;border-radius:14px;padding:.7rem .8rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.65rem}
+.s-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.s-lbl{font-size:.62rem;color:rgba(13,58,44,.5);font-weight:600}
+.s-val{font-size:.8rem;font-weight:700}
+.s-add{margin-top:auto;background:var(--g-dark);border-radius:10px;padding:.6rem;text-align:center;color:var(--g-light);font-size:.7rem;font-weight:700}
+
+/* STATS */
+.stats{background:var(--g-dark);color:var(--g-light);padding:1.8rem 2rem;display:flex;justify-content:center;gap:3.5rem;flex-wrap:wrap}
+.sn{font-size:1.9rem;font-weight:800}
+.sl{font-size:.77rem;opacity:.65;margin-top:.15rem}
+
+/* FEATURES */
+.section{padding:4.5rem 2.5rem;max-width:1100px;margin:0 auto;text-align:center}
+.slabel{font-size:.74rem;font-weight:700;color:var(--g-mid);letter-spacing:2px;text-transform:uppercase;margin-bottom:.7rem}
+h2{font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:800;margin-bottom:3rem;letter-spacing:-.5px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.3rem}
+.fc{border-radius:22px;padding:1.8rem 1.4rem;text-align:left}
+.fc:nth-child(1){background:var(--g-light)}
+.fc:nth-child(2){background:var(--blue)}
+.fc:nth-child(3){background:var(--pink-light)}
+.fc:nth-child(4){background:#e6f7d8}
+.fc-em{font-size:1.8rem;margin-bottom:.8rem;display:block}
+.fc-t{font-size:.95rem;font-weight:800;margin-bottom:.4rem}
+.fc-d{font-size:.84rem;color:rgba(13,58,44,.6);line-height:1.6}
+
+/* HOW */
+.how{background:var(--g-light);padding:4.5rem 2.5rem;text-align:center}
+.how-in{max-width:880px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
+.snum{width:48px;height:48px;background:var(--g-dark);color:var(--g-light);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin:0 auto .8rem}
+.st{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+.sd{font-size:.84rem;color:rgba(13,58,44,.6);line-height:1.6}
+
+/* CTA */
+.cta{padding:4.5rem 2.5rem;text-align:center;max-width:680px;margin:0 auto}
+.cta h2{margin-bottom:.9rem}
+.cta p{font-size:1rem;color:rgba(13,58,44,.6);margin-bottom:1.8rem;line-height:1.7}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid rgba(13,58,44,.08);padding:1.8rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+footer p{font-size:.8rem;color:rgba(13,58,44,.4)}
+footer a{font-size:.8rem;color:rgba(13,58,44,.4);text-decoration:none;margin-left:1.3rem}
+
+[data-lang="ru"]{display:none}
+body.ru [data-lang="ru"]{display:block}
+body.ru [data-lang="en"]{display:none}
+span[data-en],span[data-ru]{}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;padding:2rem 1.5rem}
+  .phone-wrap{display:none}
+  .steps{grid-template-columns:1fr}
+  .stats{gap:1.5rem}
+  nav{padding:1rem 1.5rem}
+}
+</style>
+</head>
+<body class="en">
+
+<nav>
+  <div class="logo">
+    <div class="logo-box">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="#daf3a9"><path d="M17 3.34A10 10 0 1 1 2 12l.005-.324A10 10 0 0 1 17 3.34zm-5 2.66a1 1 0 0 0-1 1v5H6a1 1 0 0 0 0 2h5v5a1 1 0 0 0 2 0v-5h5a1 1 0 0 0 0-2h-5V7a1 1 0 0 0-1-1z"/></svg>
+    </div>
+    <span class="logo-name">heboo</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:1.2rem">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    </div>
+    <button class="nav-dl" onclick="document.getElementById('dl').scrollIntoView({behavior:'smooth'})">
+      <span data-lang="en">Download</span>
+      <span data-lang="ru" style="display:none">Скачать</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="badge" data-lang="en">Children's diary app</span>
+    <span class="badge" data-lang="ru" style="display:none">Приложение-дневник для детей</span>
+
+    <h1 data-lang="en">A diary for<br><em>your child's life.</em></h1>
+    <h1 data-lang="ru" style="display:none">Дневник<br><em>жизни вашего ребёнка.</em></h1>
+
+    <p class="sub" data-lang="en">Heboo is a personal diary app for parents. Write notes, record milestones, track daily moments — all in one beautiful place. Used by 2,600+ families in 56 countries.</p>
+    <p class="sub" data-lang="ru" style="display:none">Heboo — это личный дневник для родителей. Записывайте заметки, фиксируйте важные моменты, храните воспоминания о росте ребёнка. Уже 2600+ семей в 56 странах.</p>
+
+    <div class="btns" id="dl">
+      <a href="https://apps.apple.com" class="btn-store">
+        <svg viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        <div>
+          <span class="btn-sub" data-lang="en">Download on the</span>
+          <span class="btn-sub" data-lang="ru" style="display:none">Скачать в</span>
+          <span class="btn-name">App Store</span>
+        </div>
+      </a>
+      <a href="https://play.google.com" class="btn-store light">
+        <svg viewBox="0 0 24 24"><path d="M3.18 23.76c.3.17.64.24.99.2l12.3-7.08-2.84-2.84-10.45 9.72zm-1.44-20.5C1.47 3.6 1.3 4 1.3 4.5v15c0 .5.17.9.44 1.24l.07.06 8.4-8.4v-.2L1.74 3.2zm16.66 6.54l-2.8-1.62-3.17 3.17 3.17 3.17 2.82-1.62c.8-.46.8-1.64-.02-2.1zM4.17.48L16.47 7.56l-2.84 2.84L3.18.68c.35-.4.69-.4.99-.2z"/></svg>
+        <div>
+          <span class="btn-sub" data-lang="en">Get it on</span>
+          <span class="btn-sub" data-lang="ru" style="display:none">Доступно в</span>
+          <span class="btn-name">Google Play</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="phone-wrap">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="phone">
+      <div class="screen">
+        <div class="s-time">9:41 AM</div>
+
+        <div class="s-name" data-lang="en">Mia's Diary 📖</div>
+        <div class="s-name" data-lang="ru" style="display:none">Дневник Миши 📖</div>
+
+        <div class="s-card">
+          <div class="s-ico" style="background:#daf3a9">📝</div>
+          <div>
+            <div class="s-lbl" data-lang="en">Today's note</div>
+            <div class="s-lbl" data-lang="ru" style="display:none">Заметка сегодня</div>
+            <div class="s-val" data-lang="en">First steps outside!</div>
+            <div class="s-val" data-lang="ru" style="display:none">Первые шаги на улице!</div>
+          </div>
+        </div>
+
+        <div class="s-card">
+          <div class="s-ico" style="background:#ffe8d9">🌱</div>
+          <div>
+            <div class="s-lbl" data-lang="en">Growth</div>
+            <div class="s-lbl" data-lang="ru" style="display:none">Рост</div>
+            <div class="s-val">82 cm · 11.4 kg</div>
+          </div>
+        </div>
+
+        <div class="s-card">
+          <div class="s-ico" style="background:#d0e8f5">🎂</div>
+          <div>
+            <div class="s-lbl" data-lang="en">Milestone</div>
+            <div class="s-lbl" data-lang="ru" style="display:none">Важный момент</div>
+            <div class="s-val" data-lang="en">Said "mama" clearly</div>
+            <div class="s-val" data-lang="ru" style="display:none">Сказал «мама» чётко</div>
+          </div>
+        </div>
+
+        <div class="s-card">
+          <div class="s-ico" style="background:#daf3a9">📸</div>
+          <div>
+            <div class="s-lbl" data-lang="en">Memory</div>
+            <div class="s-lbl" data-lang="ru" style="display:none">Воспоминание</div>
+            <div class="s-val" data-lang="en">Park walk, sunny day</div>
+            <div class="s-val" data-lang="ru" style="display:none">Прогулка, солнечный день</div>
+          </div>
+        </div>
+
+        <div class="s-add">
+          <span data-lang="en">+ New entry</span>
+          <span data-lang="ru" style="display:none">+ Новая запись</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="sn">2,600+</div>
+    <div class="sl" data-lang="en">Families worldwide</div>
+    <div class="sl" data-lang="ru" style="display:none">Семей по всему миру</div>
+  </div>
+  <div class="stat">
+    <div class="sn">56</div>
+    <div class="sl" data-lang="en">Countries</div>
+    <div class="sl" data-lang="ru" style="display:none">Стран</div>
+  </div>
+  <div class="stat">
+    <div class="sn">4.8★</div>
+    <div class="sl" data-lang="en">App rating</div>
+    <div class="sl" data-lang="ru" style="display:none">Рейтинг приложения</div>
+  </div>
+  <div class="stat">
+    <div class="sn">Free</div>
+    <div class="sl" data-lang="en">To download</div>
+    <div class="sl" data-lang="ru" style="display:none">Бесплатно</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="slabel" data-lang="en">What Heboo does</div>
+  <div class="slabel" data-lang="ru" style="display:none">Что умеет Heboo</div>
+  <h2 data-lang="en">Your family's diary,<br>beautifully organised</h2>
+  <h2 data-lang="ru" style="display:none">Семейный дневник,<br>всегда под рукой</h2>
+  <div class="grid4">
+    <div class="fc">
+      <span class="fc-em">📓</span>
+      <div class="fc-t" data-lang="en">Daily notes</div>
+      <div class="fc-t" data-lang="ru" style="display:none">Ежедневные заметки</div>
+      <div class="fc-d" data-lang="en">Write whatever matters — funny words, firsts, observations. Your child's story in your words.</div>
+      <div class="fc-d" data-lang="ru" style="display:none">Записывайте всё важное — смешные слова, первые события, наблюдения о вашем ребёнке.</div>
+    </div>
+    <div class="fc">
+      <span class="fc-em">🌱</span>
+      <div class="fc-t" data-lang="en">Growth milestones</div>
+      <div class="fc-t" data-lang="ru" style="display:none">Вехи развития</div>
+      <div class="fc-d" data-lang="en">Track height, weight, and big moments — first word, first step, first day of school.</div>
+      <div class="fc-d" data-lang="ru" style="display:none">Фиксируйте рост, вес и важные события — первое слово, первый шаг, первый день в школе.</div>
+    </div>
+    <div class="fc">
+      <span class="fc-em">📅</span>
+      <div class="fc-t" data-lang="en">Timeline view</div>
+      <div class="fc-t" data-lang="ru" style="display:none">Хронология</div>
+      <div class="fc-d" data-lang="en">Browse your child's story by date. Every entry becomes part of a beautiful timeline.</div>
+      <div class="fc-d" data-lang="ru" style="display:none">Просматривайте историю ребёнка по дате. Каждая запись — часть красивой хронологии.</div>
+    </div>
+    <div class="fc">
+      <span class="fc-em">🔒</span>
+      <div class="fc-t" data-lang="en">Private & secure</div>
+      <div class="fc-t" data-lang="ru" style="display:none">Приватно и безопасно</div>
+      <div class="fc-d" data-lang="en">Your family's diary stays yours. No ads, no data sharing — just your memories, safe.</div>
+      <div class="fc-d" data-lang="ru" style="display:none">Ваш семейный дневник остаётся вашим. Без рекламы, без передачи данных — только ваши воспоминания.</div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="how-in">
+    <div class="slabel" data-lang="en">Getting started</div>
+    <div class="slabel" data-lang="ru" style="display:none">Как начать</div>
+    <h2 data-lang="en">Ready in 30 seconds</h2>
+    <h2 data-lang="ru" style="display:none">Готово за 30 секунд</h2>
+    <div class="steps">
+      <div>
+        <div class="snum">1</div>
+        <div class="st" data-lang="en">Add your child</div>
+        <div class="st" data-lang="ru" style="display:none">Добавьте ребёнка</div>
+        <div class="sd" data-lang="en">Create a profile with your child's name and date of birth.</div>
+        <div class="sd" data-lang="ru" style="display:none">Создайте профиль с именем ребёнка и датой рождения.</div>
+      </div>
+      <div>
+        <div class="snum">2</div>
+        <div class="st" data-lang="en">Write your first note</div>
+        <div class="st" data-lang="ru" style="display:none">Напишите первую запись</div>
+        <div class="sd" data-lang="en">Capture today's moment — big or small. Every note becomes a memory.</div>
+        <div class="sd" data-lang="ru" style="display:none">Запишите сегодняшний момент — важный или маленький. Каждая запись станет воспоминанием.</div>
+      </div>
+      <div>
+        <div class="snum">3</div>
+        <div class="st" data-lang="en">Watch the story grow</div>
+        <div class="st" data-lang="ru" style="display:none">Наблюдайте как растёт история</div>
+        <div class="sd" data-lang="en">Your diary builds itself — browse years of memories any time.</div>
+        <div class="sd" data-lang="ru" style="display:none">Ваш дневник наполняется — листайте годы воспоминаний в любой момент.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="slabel" data-lang="en">Download today</div>
+  <div class="slabel" data-lang="ru" style="display:none">Скачайте сегодня</div>
+  <h2 data-lang="en">Start your family diary</h2>
+  <h2 data-lang="ru" style="display:none">Начните семейный дневник</h2>
+  <p data-lang="en">Join 2,600+ families across 56 countries who capture their children's story with Heboo. Free to download.</p>
+  <p data-lang="ru" style="display:none">Присоединяйтесь к 2600+ семьям из 56 стран, которые фиксируют истории своих детей в Heboo. Бесплатно.</p>
+  <div class="cta-btns">
+    <a href="https://apps.apple.com" class="btn-store">
+      <svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:#daf3a9"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      <div>
+        <span class="btn-sub" data-lang="en">Download on the</span>
+        <span class="btn-sub" data-lang="ru" style="display:none">Скачать в</span>
+        <span class="btn-name">App Store</span>
+      </div>
+    </a>
+    <a href="https://play.google.com" class="btn-store light">
+      <svg viewBox="0 0 24 24" style="width:19px;height:19px;fill:#0d3a2c"><path d="M3.18 23.76c.3.17.64.24.99.2l12.3-7.08-2.84-2.84-10.45 9.72zm-1.44-20.5C1.47 3.6 1.3 4 1.3 4.5v15c0 .5.17.9.44 1.24l.07.06 8.4-8.4v-.2L1.74 3.2zm16.66 6.54l-2.8-1.62-3.17 3.17 3.17 3.17 2.82-1.62c.8-.46.8-1.64-.02-2.1zM4.17.48L16.47 7.56l-2.84 2.84L3.18.68c.35-.4.69-.4.99-.2z"/></svg>
+      <div>
+        <span class="btn-sub" data-lang="en">Get it on</span>
+        <span class="btn-sub" data-lang="ru" style="display:none">Доступно в</span>
+        <span class="btn-name">Google Play</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">
+    <div class="logo-box" style="width:30px;height:30px;border-radius:8px">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="#daf3a9"><path d="M17 3.34A10 10 0 1 1 2 12l.005-.324A10 10 0 0 1 17 3.34zm-5 2.66a1 1 0 0 0-1 1v5H6a1 1 0 0 0 0 2h5v5a1 1 0 0 0 2 0v-5h5a1 1 0 0 0 0-2h-5V7a1 1 0 0 0-1-1z"/></svg>
+    </div>
+    <span class="logo-name" style="font-size:1.1rem">heboo</span>
+  </div>
+  <p>© 2026 Heboo Inc. All rights reserved.</p>
+  <div>
+    <a href="mailto:info@heboo.app">info@heboo.app</a>
+    <a href="#" data-lang="en">Privacy Policy</a>
+    <a href="#" data-lang="ru" style="display:none">Политика конфиденциальности</a>
+    <a href="#" data-lang="en">Terms of Use</a>
+    <a href="#" data-lang="ru" style="display:none">Условия использования</a>
+  </div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.className = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === lang.toUpperCase()));
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.style.display = el.dataset.lang === lang ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
